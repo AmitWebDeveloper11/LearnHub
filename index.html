@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Professional LMS</title>
+    <link rel="icon" type="image/x-icon" href="image/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-card mx-2 mt-2 p-4 sticky top-4 z-50">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center floating">
+                    <i class="fas fa-graduation-cap text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent three-d-text">LearnHub</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link"><i class="fas fa-home mr-2"></i>Home</a>
+                <a href="#courses" class="nav-link"><i class="fas fa-book mr-2"></i>Courses</a>
+                <a href="#quizzes" class="nav-link"><i class="fas fa-tasks mr-2"></i>Quizzes</a>
+                <a href="#progress" class="nav-link"><i class="fas fa-chart-line mr-2"></i>Progress</a>
+                <a href="#certificates" class="nav-link"><i class="fas fa-award mr-2"></i>Certificates</a>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <div class="relative">
+                    <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 p-2 hover:bg-white/10 rounded-lg transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-400 to-purple-400 flex items-center justify-center">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span class="hidden sm:block">Student</span>
+                    </button>
+                </div>
+                <div class="hamburger md:hidden" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu">
+        <button class="close-mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+        <a href="#home" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-home mr-2"></i>Home</a>
+        <a href="#courses" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-book mr-2"></i>Courses</a>
+        <a href="#quizzes" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-tasks mr-2"></i>Quizzes</a>
+        <a href="#progress" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-chart-line mr-2"></i>Progress</a>
+        <a href="#certificates" class="mobile-nav-link" onclick="toggleMobileMenu()"><i class="fas fa-award mr-2"></i>Certificates</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="container mx-auto px-4 py-16 mt-8">
+        <div class="glass-card p-8 text-center fade-in">
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent three-d-text">
+                Master New Skills
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Discover interactive courses, challenging quizzes, and track your learning progress with our advanced LMS platform.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="btn-primary pulse" onclick="scrollToSection('courses')">
+                    <i class="fas fa-book-open mr-2"></i>Explore Courses
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('quizzes')">
+                    <i class="fas fa-brain mr-2"></i>Take Quizzes
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 three-d-text">Featured Courses</h2>
+            <p class="text-gray-400">Handpicked courses to boost your skills and career</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="courses-grid">
+            <!-- Courses will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Quizzes Section -->
+    <section id="quizzes" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 three-d-text">Knowledge Tests</h2>
+            <p class="text-gray-400">Challenge yourself with our interactive quizzes</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12" id="quizzes-grid">
+            <!-- Quizzes will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 three-d-text">Learning Progress</h2>
+            <p class="text-gray-400">Track your journey and achievements</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats-card glass-card p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-indigo-500/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-book text-2xl text-indigo-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Courses Completed</h3>
+                <p class="text-3xl font-bold" id="completed-courses">0</p>
+            </div>
+            
+            <div class="stats-card glass-card p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check-circle text-2xl text-green-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Quizzes Passed</h3>
+                <p class="text-3xl font-bold" id="passed-quizzes">0</p>
+            </div>
+            
+            <div class="stats-card glass-card p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-clock text-2xl text-purple-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Learning Hours</h3>
+                <p class="text-3xl font-bold" id="learning-hours">0</p>
+            </div>
+        </div>
+        
+        <div class="glass-card p-6">
+            <h3 class="text-xl font-bold mb-4">Current Progress</h3>
+            <div class="space-y-4" id="progress-items">
+                <!-- Progress items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="container mx-auto px-4 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 three-d-text">Your Certificates</h2>
+            <p class="text-gray-400">View and download your earned certificates</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="certificates-grid">
+            <!-- Certificates will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Course Detail Modal -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold" id="modal-course-title">Course Details</h3>
+                <button onclick="closeCourseModal()" class="p-2 hover:bg-white/10 rounded-lg">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <img id="modal-course-image" src="" alt="Course" class="w-full h-48 object-cover rounded-lg">
+                <p id="modal-course-description" class="text-gray-400"></p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-400">Duration</p>
+                        <p class="font-semibold" id="modal-course-duration"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Level</p>
+                        <p class="font-semibold" id="modal-course-level"></p>
+                    </div>
+                </div>
+                
+                <div>
+                    <p class="text-sm text-gray-400 mb-2">Modules</p>
+                    <div id="modal-course-modules" class="space-y-2"></div>
+                </div>
+                
+                <button class="btn-primary w-full" onclick="enrollCourse()">
+                    <i class="fas fa-plus-circle mr-2"></i>Enroll Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-semibold" id="modal-quiz-title">Quiz</h3>
+                <button onclick="closeQuizModal()" class="p-2 hover:bg-white/10 rounded-lg">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="progress-bar-3d mb-6">
+                <div class="progress-fill" id="quiz-progress" style="width: 0%"></div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-bold mb-4" id="quiz-question">Question will appear here</h4>
+                <p class="text-center text-sm text-gray-400" id="question-counter">Question 1 of 5</p>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-4 mb-6" id="quiz-options"></div>
+            
+            <div class="text-center hidden" id="quiz-feedback">
+                <p id="feedback-text" class="font-semibold mb-4"></p>
+                <button class="btn-primary" onclick="nextQuestion()">
+                    Next Question <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificate-modal" class="modal">
+        <div class="modal-content text-center">
+            <div class="certificate mb-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Certificate of Completion</h3>
+                <p class="text-gray-600 mb-2">This certifies that</p>
+                <h4 class="text-xl font-bold text-gray-800 mb-4" id="certificate-name">Student Name</h4>
+                <p class="text-gray-600 mb-2">has successfully completed the course</p>
+                <h5 class="text-lg font-bold text-gray-800 mb-4" id="certificate-course">Course Name</h5>
+                <p class="text-gray-500 text-sm">Issued on <span id="certificate-date"></span></p>
+            </div>
+            <button class="btn-primary" onclick="downloadCertificate()">
+                <i class="fas fa-download mr-2"></i>Download Certificate
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-20 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-lg font-bold">LearnHub</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Advanced learning management system with interactive courses and quizzes.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#courses" class="text-gray-400 hover:text-white transition-colors">Courses</a></li>
+                        <li><a href="#quizzes" class="text-gray-400 hover:text-white transition-colors">Quizzes</a></li>
+                        <li><a href="#progress" class="text-gray-400 hover:text-white transition-colors">Progress</a></li>
+                        <li><a href="#certificates" class="text-gray-400 hover:text-white transition-colors">Certificates</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Programming</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Design</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Business</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Marketing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Data Science</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2">
+                        <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> support@learnhub.com</p>
+                        <p class="text-gray-400"><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p class="text-gray-400"><i class="fas fa-map-marker-alt mr-2"></i> Education Street 123</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 LearnHub LMS. All rights reserved. | 
+                    <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent font-semibold">
+                        Created by Amit Pandey
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample courses data
+        const courses = [
+            {
+                id: 1,
+                title: "Web Development Masterclass",
+                description: "Learn modern web development with HTML5, CSS3, JavaScript, React, and Node.js. Build real-world projects and deploy them.",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTx1BsKuURgaAvy7OCuXBp0TfkkyRFHYwriCg&s",
+                duration: "8 weeks",
+                level: "Intermediate",
+                modules: ["HTML5 & CSS3", "JavaScript Fundamentals", "React Framework", "Node.js Backend", "Database Integration", "Deployment"],
+                rating: 4.8,
+                students: 1250,
+                price: "$99.99"
+            },
+            {
+                id: 2,
+                title: "Data Science Fundamentals",
+                description: "Master data analysis, visualization, and machine learning with Python. Work with real datasets and build predictive models.",
+                image: "https://static.vecteezy.com/system/resources/thumbnails/013/030/138/small/big-data-science-analysis-information-technology-concept-server-room-background-photo.jpg",
+                duration: "10 weeks",
+                level: "Advanced",
+                modules: ["Python for Data Science", "Data Analysis", "Data Visualization", "Machine Learning", "Deep Learning", "Capstone Project"],
+                rating: 4.9,
+                students: 890,
+                price: "$129.99"
+            },
+            {
+                id: 3,
+                title: "UI/UX Design Pro",
+                description: "Learn professional UI/UX design principles, tools, and workflows. Create stunning interfaces and user experiences.",
+                image: "https://img.freepik.com/free-photo/ui-ux-representations-with-laptop_23-2150201871.jpg?semt=ais_hybrid&w=740&q=80",
+                duration: "6 weeks",
+                level: "Beginner",
+                modules: ["Design Principles", "Figma Mastery", "User Research", "Prototyping", "Design Systems", "Portfolio Building"],
+                rating: 4.7,
+                students: 1560,
+                price: "$79.99"
+            },
+            {
+                id: 4,
+                title: "Mobile App Development",
+                description: "Build cross-platform mobile apps with React Native and Flutter. Learn app deployment and monetization strategies.",
+                image: "https://img.freepik.com/free-vector/app-development-banner_33099-1720.jpg",
+                duration: "9 weeks",
+                level: "Intermediate",
+                modules: ["React Native Basics", "Flutter Fundamentals", "API Integration", "State Management", "App Publishing", "Monetization"],
+                rating: 4.6,
+                students: 980,
+                price: "$109.99"
+            },
+            {
+                id: 5,
+                title: "Cloud Computing Essentials",
+                description: "Master cloud platforms like AWS, Azure, and Google Cloud. Learn infrastructure, security, and deployment strategies.",
+                image: "https://media.istockphoto.com/id/1345778718/photo/cloud-computing-the-data-transfer-and-storage-concept-consists-of-a-white-polygonal.jpg?s=612x612&w=0&k=20&c=TGuCktdAdvbqNeTlBs7CBSzjDpnDS3dxTLUmsfdqyq4=",
+                duration: "7 weeks",
+                level: "Advanced",
+                modules: ["AWS Services", "Azure Fundamentals", "Google Cloud", "Cloud Security", "DevOps", "Cost Optimization"],
+                rating: 4.8,
+                students: 720,
+                price: "$119.99"
+            },
+            {
+                id: 6,
+                title: "Digital Marketing Strategy",
+                description: "Learn comprehensive digital marketing strategies including SEO, social media, email marketing, and analytics.",
+                image: "https://www.mygreatlearning.com/blog/wp-content/uploads/2022/06/digital-marketing-manager.jpg",
+                duration: "5 weeks",
+                level: "Beginner",
+                modules: ["SEO Optimization", "Social Media Marketing", "Email Campaigns", "Content Strategy", "Analytics", "ROI Measurement"],
+                rating: 4.5,
+                students: 2100,
+                price: "$69.99"
+            }
+        ];
+
+        // Sample quizzes data
+        const quizzes = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals",
+                description: "Test your knowledge of JavaScript basics, ES6 features, and common programming concepts.",
+                questions: [
+                    {
+                        question: "What is the output of: console.log(typeof null)?",
+                        options: ["object", "null", "undefined", "string"],
+                        correct: 0
+                    },
+                    {
+                        question: "Which method creates a new array with all elements that pass the test?",
+                        options: ["map()", "filter()", "reduce()", "forEach()"],
+                        correct: 1
+                    },
+                    {
+                        question: "What does ES6 stand for?",
+                        options: ["Extra Script 6", "EcmaScript 6", "Extended Syntax 6", "Enhanced Script 6"],
+                        correct: 1
+                    },
+                    {
+                        question: "Which keyword is used to declare a constant in JavaScript?",
+                        options: ["let", "var", "const", "constant"],
+                        correct: 2
+                    },
+                    {
+                        question: "What is a closure in JavaScript?",
+                        options: [
+                            "A function that has access to its outer function's scope",
+                            "A way to close browser tabs",
+                            "A method to end program execution",
+                            "A type of variable declaration"
+                        ],
+                        correct: 0
+                    }
+                ],
+                timeLimit: 10,
+                passingScore: 80
+            },
+            {
+                id: 2,
+                title: "React.js Concepts",
+                description: "Challenge your understanding of React components, hooks, and state management.",
+                questions: [
+                    {
+                        question: "What is the purpose of React hooks?",
+                        options: [
+                            "To handle API calls",
+                            "To use state and other React features in functional components",
+                            "To create class components",
+                            "To style React components"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which hook is used for side effects?",
+                        options: ["useState", "useEffect", "useContext", "useReducer"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is JSX?",
+                        options: [
+                            "A styling language for React",
+                            "A syntax extension for JavaScript",
+                            "A database query language",
+                            "A testing framework"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "How do you pass data from parent to child components?",
+                        options: ["Using state", "Using props", "Using context", "Using hooks"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the virtual DOM?",
+                        options: [
+                            "A real-time database",
+                            "A lightweight copy of the actual DOM",
+                            "A CSS framework",
+                            "A JavaScript library"
+                        ],
+                        correct: 1
+                    }
+                ],
+                timeLimit: 12,
+                passingScore: 80
+            },
+            {
+                id: 3,
+                title: "HTML & CSS Basics",
+                description: "Test your knowledge of HTML5 and CSS3 fundamentals used in web development.",
+                questions: [
+                    {
+                        question: "What does HTML stand for?",
+                        options: [
+                            "Hyper Text Markup Language",
+                            "High Text Modeling Language",
+                            "Hyper Transfer Markup Language",
+                            "Home Tool Markup Language"
+                        ],
+                        correct: 0
+                    },
+                    {
+                        question: "Which CSS property controls the text size?",
+                        options: ["font-size", "text-size", "font-style", "text-style"],
+                        correct: 0
+                    },
+                    {
+                        question: "What is the purpose of the <div> tag?",
+                        options: [
+                            "To create a hyperlink",
+                            "To define a division or section",
+                            "To insert an image",
+                            "To create a form"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the default value of the CSS position property?",
+                        options: ["absolute", "relative", "fixed", "static"],
+                        correct: 3
+                    },
+                    {
+                        question: "Which HTML tag is used to define an internal style sheet?",
+                        options: ["<style>", "<css>", "<script>", "<link>"],
+                        correct: 0
+                    }
+                ],
+                timeLimit: 8,
+                passingScore: 75
+            },
+            {
+                id: 4,
+                title: "Node.js Essentials",
+                description: "Assess your understanding of Node.js concepts, asynchronous programming, and backend development.",
+                questions: [
+                    {
+                        question: "What is Node.js primarily used for?",
+                        options: [
+                            "Frontend development",
+                            "Building scalable network applications",
+                            "Database management",
+                            "Static file hosting"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which module is used to handle file operations in Node.js?",
+                        options: ["http", "fs", "path", "url"],
+                        correct: 1
+                    },
+                    {
+                        question: "What is the purpose of the 'async/await' syntax?",
+                        options: [
+                            "To handle synchronous code",
+                            "To simplify asynchronous code",
+                            "To create database schemas",
+                            "To manage CSS styles"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "What is Express.js?",
+                        options: [
+                            "A database system",
+                            "A web framework for Node.js",
+                            "A frontend library",
+                            "A testing tool"
+                        ],
+                        correct: 1
+                    },
+                    {
+                        question: "Which event-driven architecture is a core feature of Node.js?",
+                        options: [
+                            "Event Loop",
+                            "Thread Pool",
+                            "Worker Thread",
+                            "Microservices"
+                        ],
+                        correct: 0
+                    }
+                ],
+                timeLimit: 10,
+                passingScore: 80
+            }
+        ];
+
+        // Sample user progress data
+        let userProgress = {
+            completedCourses: 0,
+            passedQuizzes: 0,
+            learningHours: 0,
+            courses: [
+                { id: 1, progress: 60, modulesCompleted: 3 },
+                { id: 4, progress: 20, modulesCompleted: 1 }
+            ],
+            quizzes: [
+                { id: 1, score: 85, passed: true },
+                { id: 3, score: 90, passed: true }
+            ],
+            certificates: [
+                { courseId: 1, date: "2025-08-01" }
+            ]
+        };
+
+        // Initialize the platform
+        document.addEventListener("DOMContentLoaded", () => {
+            loadCourses();
+            loadQuizzes();
+            loadProgress();
+            loadCertificates();
+            updateStats();
+        });
+
+        // Load courses dynamically
+        function loadCourses() {
+            const coursesGrid = document.getElementById("courses-grid");
+            coursesGrid.innerHTML = "";
+            courses.forEach(course => {
+                const courseCard = document.createElement("div");
+                courseCard.className = "course-card glass-card p-6";
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl font-semibold">${course.title}</h3>
+                        <span class="course-badge">${course.level}</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 line-clamp-3">${course.description}</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            <span>${course.rating}</span>
+                        </div>
+                        <span>${course.students} students</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold">${course.price}</span>
+                        <button class="btn-primary" onclick="openCourseModal(${course.id})">
+                            <i class="fas fa-info-circle mr-2"></i>Learn More
+                        </button>
+                    </div>
+                `;
+                coursesGrid.appendChild(courseCard);
+            });
+        }
+
+        // Load quizzes dynamically
+        function loadQuizzes() {
+            const quizzesGrid = document.getElementById("quizzes-grid");
+            quizzesGrid.innerHTML = "";
+            quizzes.forEach(quiz => {
+                const quizCard = document.createElement("div");
+                quizCard.className = "glass-card p-6";
+                quizCard.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-2">${quiz.title}</h3>
+                    <p class="text-gray-400 mb-4 line-clamp-3">${quiz.description}</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span>${quiz.questions.length} Questions</span>
+                        <span>${quiz.timeLimit} Mins</span>
+                    </div>
+                    <button class="btn-primary w-full" onclick="startQuiz(${quiz.id})">
+                        <i class="fas fa-play-circle mr-2"></i>Start Quiz
+                    </button>
+                `;
+                quizzesGrid.appendChild(quizCard);
+            });
+        }
+
+        // Load progress dynamically
+        function loadProgress() {
+            const progressItems = document.getElementById("progress-items");
+            progressItems.innerHTML = "";
+            userProgress.courses.forEach(progress => {
+                const course = courses.find(c => c.id === progress.id);
+                if (course) {
+                    const progressItem = document.createElement("div");
+                    progressItem.className = "flex items-center justify-between p-4 module-card glass-card";
+                    progressItem.innerHTML = `
+                        <div>
+                            <h4 class="font-semibold">${course.title}</h4>
+                            <p class="text-gray-400 text-sm">${progress.modulesCompleted} of ${course.modules.length} modules completed</p>
+                        </div>
+                        <div class="progress-bar-3d w-1/3">
+                            <div class="progress-fill" style="width: ${progress.progress}%"></div>
+                        </div>
+                    `;
+                    progressItems.appendChild(progressItem);
+                }
+            });
+        }
+
+        // Load certificates dynamically
+        function loadCertificates() {
+            const certificatesGrid = document.getElementById("certificates-grid");
+            certificatesGrid.innerHTML = "";
+            userProgress.certificates.forEach(cert => {
+                const course = courses.find(c => c.id === cert.courseId);
+                if (course) {
+                    const certCard = document.createElement("div");
+                    certCard.className = "glass-card p-6 text-center";
+                    certCard.innerHTML = `
+                        <i class="fas fa-award text-4xl text-yellow-400 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">${course.title}</h3>
+                        <p class="text-gray-400 mb-4">Issued on ${cert.date}</p>
+                        <button class="btn-primary" onclick="openCertificateModal(${cert.courseId})">
+                            <i class="fas fa-eye mr-2"></i>View Certificate
+                        </button>
+                    `;
+                    certificatesGrid.appendChild(certCard);
+                }
+            });
+            if (userProgress.certificates.length === 0) {
+                certificatesGrid.innerHTML = '<p class="text-center text-gray-400 col-span-full">No certificates earned yet. Complete courses to earn them!</p>';
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById("completed-courses").textContent = userProgress.completedCourses;
+            document.getElementById("passed-quizzes").textContent = userProgress.passedQuizzes;
+            document.getElementById("learning-hours").textContent = userProgress.learningHours;
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: "smooth" });
+            toggleMobileMenu(); // Close mobile menu after clicking a link
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            document.body.classList.toggle("light-mode");
+            const themeIcon = document.getElementById("theme-icon");
+            themeIcon.className = document.body.classList.contains("light-mode") ? "fas fa-sun" : "fas fa-moon";
+        }
+
+        // Toggle profile menu (placeholder)
+        function toggleProfileMenu() {
+            alert("Profile menu functionality to be implemented!");
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const hamburger = document.querySelector(".hamburger");
+            menu.classList.toggle("open");
+            hamburger.classList.toggle("open");
+        }
+
+        // Open course modal
+        function openCourseModal(courseId) {
+            const course = courses.find(c => c.id === courseId);
+            if (course) {
+                document.getElementById("modal-course-title").textContent = course.title;
+                document.getElementById("modal-course-image").src = course.image;
+                document.getElementById("modal-course-description").textContent = course.description;
+                document.getElementById("modal-course-duration").textContent = course.duration;
+                document.getElementById("modal-course-level").textContent = course.level;
+                const modulesContainer = document.getElementById("modal-course-modules");
+                modulesContainer.innerHTML = "";
+                course.modules.forEach(module => {
+                    const moduleItem = document.createElement("div");
+                    moduleItem.className = "module-card glass-card p-3";
+                    moduleItem.textContent = module;
+                    modulesContainer.appendChild(moduleItem);
+                });
+                document.getElementById("course-modal").style.display = "flex";
+            }
+        }
+
+        // Close course modal
+        function closeCourseModal() {
+            document.getElementById("course-modal").style.display = "none";
+        }
+
+        // Enroll in course
+        function enrollCourse() {
+            const courseTitle = document.getElementById("modal-course-title").textContent;
+            const course = courses.find(c => c.title === courseTitle);
+            if (course && !userProgress.courses.find(p => p.id === course.id)) {
+                userProgress.courses.push({ id: course.id, progress: 0, modulesCompleted: 0 });
+                loadProgress();
+                alert(`Enrolled in ${course.title}!`);
+                closeCourseModal();
+            } else {
+                alert("You are already enrolled in this course!");
+            }
+        }
+
+        // Quiz state
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        // Start quiz
+        function startQuiz(quizId) {
+            currentQuiz = quizzes.find(q => q.id === quizId);
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById("modal-quiz-title").textContent = currentQuiz.title;
+            document.getElementById("quiz-progress").style.width = "0%";
+            document.getElementById("quiz-feedback").classList.add("hidden");
+            loadQuestion();
+            document.getElementById("quiz-modal").style.display = "flex";
+        }
+
+        // Load question
+        function loadQuestion() {
+            const question = currentQuiz.questions[currentQuestionIndex];
+            document.getElementById("quiz-question").textContent = question.question;
+            document.getElementById("question-counter").textContent = `Question ${currentQuestionIndex + 1} of ${currentQuiz.questions.length}`;
+            const optionsContainer = document.getElementById("quiz-options");
+            optionsContainer.innerHTML = "";
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement("div");
+                optionElement.className = "quiz-option";
+                optionElement.textContent = option;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            updateQuizProgress();
+        }
+
+        // Select option
+        function selectOption(selectedIndex) {
+            const question = currentQuiz.questions[currentQuestionIndex];
+            const options = document.querySelectorAll(".quiz-option");
+            options.forEach((option, index) => {
+                option.classList.add(index === question.correct ? "correct" : "incorrect");
+                option.style.pointerEvents = "none";
+            });
+            const feedbackText = document.getElementById("feedback-text");
+            feedbackText.textContent = selectedIndex === question.correct ? "Correct!" : "Incorrect. The correct answer is: " + question.options[question.correct];
+            document.getElementById("quiz-feedback").classList.remove("hidden");
+            if (selectedIndex === question.correct) score += 20; // 100 / 5 questions
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuiz.questions.length) {
+                loadQuestion();
+                document.getElementById("quiz-feedback").classList.add("hidden");
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Update quiz progress
+        function updateQuizProgress() {
+            const progress = ((currentQuestionIndex + 1) / currentQuiz.questions.length) * 100;
+            document.getElementById("quiz-progress").style.width = `${progress}%`;
+        }
+
+        // Finish quiz
+        function finishQuiz() {
+            const passed = score >= currentQuiz.passingScore;
+            if (passed) {
+                userProgress.passedQuizzes++;
+                userProgress.quizzes.push({ id: currentQuiz.id, score, passed });
+                const courseProgress = userProgress.courses.find(c => c.id === currentQuiz.id);
+                if (courseProgress) {
+                    courseProgress.progress = 100;
+                    courseProgress.modulesCompleted = courses.find(c => c.id === currentQuiz.id).modules.length;
+                    userProgress.completedCourses++;
+                    userProgress.certificates.push({ courseId: currentQuiz.id, date: new Date().toISOString().split("T")[0] });
+                    loadProgress();
+                    loadCertificates();
+                }
+                updateStats();
+            }
+            alert(`Quiz completed! Your score: ${score}%. ${passed ? "You passed!" : "Try again to pass."}`);
+            closeQuizModal();
+        }
+
+        // Close quiz modal
+        function closeQuizModal() {
+            document.getElementById("quiz-modal").style.display = "none";
+            currentQuiz = null;
+            currentQuestionIndex = 0;
+            score = 0;
+        }
+
+        // Open certificate modal
+        function openCertificateModal(courseId) {
+            const certificate = userProgress.certificates.find(c => c.courseId === courseId);
+            if (certificate) {
+                const course = courses.find(c => c.id === courseId);
+                document.getElementById("certificate-name").textContent = "Student Name";
+                document.getElementById("certificate-course").textContent = course.title;
+                document.getElementById("certificate-date").textContent = certificate.date;
+                document.getElementById("certificate-modal").style.display = "flex";
+            }
+        }
+
+        // Download certificate (placeholder)
+        function downloadCertificate() {
+            alert("Certificate download functionality to be implemented!");
+            closeCertificateModal();
+        }
+
+        // Close certificate modal
+        function closeCertificateModal() {
+            document.getElementById("certificate-modal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
